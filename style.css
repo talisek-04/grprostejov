@@ -1,0 +1,1105 @@
+/* ---- ZÁKLADNÍ NASTAVENÍ A PALETA ---- */
+/* Barvy: --c-green-dark: #004d40, --c-green-grass: #4caf50, --c-light: #e0f2f1, --c-text: #333 */
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth; /* Plynulý přechod mezi sekcemi */
+    overflow-x:hidden;
+}
+
+body {
+    font-family: 'Lato', sans-serif;
+    line-height: 1.6;
+    color: #333;
+    background-color: #fcfcfc;
+    overflow-x:hidden;
+    padding-top: 70px;
+}
+
+.container {
+    width: 90%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 15px;
+}
+
+.bg-light {
+    background-color: #e0f2f1; /* Světle zelené pozadí pro střídání sekcí */
+}
+
+h1, h2, h3, h4 {
+    font-family: 'Roboto', sans-serif;
+    color: #004d40;
+    margin-bottom: 20px;
+    font-weight: 700;
+}
+
+h2 {
+    font-size: 2.5em;
+    text-align: center;
+}
+
+h4 {
+    font-size: 1em;
+    text-align: center;
+    color: #ffffff;
+    margin-bottom: 0px;
+    margin-top: 20px;
+}
+
+/* Tlačítka */
+.cta-button {
+    background-color: #4caf50; /* Travní zelená */
+    color: white;
+    padding: 12px 25px;
+    border: none;
+    border-radius: 5px;
+    font-size: 1.1em;
+    cursor: pointer;
+    text-decoration: none;
+    transition: background-color 0.3s, transform 0.2s;
+    display: inline-block;
+    
+}
+
+.cta-button:hover {
+    background-color: #388e3c;
+    transform: scale(1.05);
+}
+
+.secondary-button {
+    background: none;
+    color: #004d40;
+    border: 2px solid #004d40;
+    padding: 10px 20px;
+    border-radius: 5px;
+    text-decoration: none;
+    transition: background-color 0.3s, color 0.3s;
+    display: inline-block;
+    margin-top: 25px;
+}
+
+.secondary-button:hover {
+    background-color: #004d40;
+    color: white;
+}
+
+
+/* ---- HLAVIČKA A NAVIGACE ---- */
+
+.logo-placeholder {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.logo-img {
+    max-height: 40px;
+}
+
+.logo-text {
+    font-family: 'Roboto', sans-serif;
+    font-size: 1.4em;
+    font-weight: 700;
+    color: #000000;
+}
+.header {
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(5px);
+    position: fixed;
+    top: 0;
+    width: 100%;
+    z-index: 1000;
+    height: auto;
+    padding: 10px 0;
+    box-shadow: 0 2px 15px rgba(0,0,0,0.05);
+}
+
+.header-content {
+    display: flex;
+    justify-content: space-between; /* Logo vlevo, menu vpravo */
+    align-items: center;
+    width: 98%; /* Využije maximum šířky */
+    max-width: 100% !important; /* Zrušíme omezení klasického kontejneru */
+    margin: 0 auto;
+    gap: 20px;
+    flex-wrap: nowrap !important; /* ZAKÁŽE odskočení na nový řádek */
+}
+
+.nav {
+    display: flex !important;
+    flex-wrap: nowrap !important; /* Všechna tlačítka v jedné lajně */
+    gap: 8px; /* Mírně zmenšíme mezery, aby se to lépe vešlo */
+    align-items: center;
+}
+
+/* Styl pro dynamická tlačítka */
+.nav a {
+    text-decoration: none;
+    color: #004d40;
+    font-weight: 600;
+    font-size: 0.85rem;
+    padding: 10px 18px;
+    border-radius: 50px; /* Pilulkový tvar */
+    border: 1px solid #e0f2f1;
+    background: linear-gradient(135deg, #ffffff 0%, #f1f8f7 100%);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+    display: inline-block;
+    white-space: nowrap;
+}
+
+/* Efekt při najetí myší (Gradient + Dynamika) */
+.nav a:hover {
+    color: white;
+    background: linear-gradient(135deg, #4caf50 0%, #004d40 100%);
+    border-color: #4caf50;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(76, 175, 80, 0.3);
+}
+
+/* Zvýraznění aktivní nebo speciální položky (např. Přihláška) */
+.nav a.highlight {
+    background: linear-gradient(135deg, #004d40 0%, #00251f 100%);
+    color: white;
+    border: none;
+}
+
+.nav a.highlight:hover {
+    background: linear-gradient(135deg, #4caf50 0%, #004d40 100%);
+}
+/* Skryje mobilní overlay a jeho vnitřní prvky na desktopu, 
+   aby se nepletly s hlavní navigací */
+@media (min-width: 769px) {
+    .more-menu-overlay, 
+    .close-more-menu,
+    #mobileMenu {
+        display: none !important;
+    }
+    
+    /* Pokud se vám tam zobrazuje navíc tag <nav> s čistým textem, 
+       který tam nechcete, schováme ho taky */
+    header .header-content > nav:not(.nav) {
+        display: none !important;
+    }
+}
+
+/* Styl pro mobilní menu (overlay), které se vysune */
+.mobile-menu-active .more-menu-overlay {
+    right: 0;
+    width: 100%; /* Na mobilu přes celou obrazovku */
+}
+
+/* ---- SEKCE KARUSELU (BANNER) ---- */
+.carousel-section {
+    padding: 0;
+    position: relative;
+    overflow: hidden;
+}
+
+.carousel-container {
+    max-width: 100%;
+    position: relative;
+    margin: 0 auto;
+    overflow: hidden; 
+}
+
+.carousel-track {
+    display: flex;
+    transition: transform 0.8s ease-in-out; 
+}
+
+.carousel-slide {
+    min-width: 100%;
+    height: 500px; 
+    background-size: cover; 
+    background-position: center; 
+    flex-shrink: 0; 
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    position: relative;
+}
+
+/* Placeholder obrázků pro karusel */
+.slide-1 { background-image: url('images/nahled.jpeg'); }
+.slide-2 { background-image: url('images/nahled2.jpg'); }
+.slide-3 { background-image: url('images/nahled3a.jpg');
+            background-position: center 40%; }
+.slide-4 { background-image: url('images/nahled4.jpeg'); }
+
+.slide-caption {
+    background-color: rgba(0, 0, 0, 0.4); /* Poloprůhledné pozadí textu */
+    padding: 30px 40px;
+    border-radius: 8px;
+    color: white;
+}
+
+.slide-caption h1 {
+    color: white;
+    font-size: 3em;
+    margin-bottom: 10px;
+}
+
+.slide-caption p {
+    font-size: 1.3em;
+    margin-bottom: 25px;
+}
+
+/* Navigační tlačítka karuselu */
+.carousel-nav-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background-color: #196348;
+    color: #ffffff;
+    border: none;
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    font-size: 2em;
+    cursor: pointer;
+    z-index: 10;
+    opacity: 0.8;
+    transition: opacity 0.3s;
+}
+
+.carousel-nav-btn:hover {
+    opacity: 1;
+}
+
+.carousel-nav-btn.prev { left: 20px; }
+.carousel-nav-btn.next { right: 20px; }
+
+
+/* ---- SEKCE RESORTU (KOSTELEC A INDOOR) ---- */
+.resort-section {
+    padding: 80px 0;
+}
+
+.resort-grid {
+    display: flex;
+    align-items: center;
+    gap: 50px;
+    text-align: left;
+}
+
+.resort-grid.reversed {
+    flex-direction: row-reverse; /* Pro střídání layoutu */
+}
+
+.text-content {
+    flex: 1;
+    text-align: justify;
+    text-justify: inter-word;
+}
+
+.image-wrapper {
+    flex: 1;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+}
+
+.img-responsive {
+    width: 100%;
+    height: auto;
+    display: block;
+    transition: transform 0.5s;
+}
+
+.img-responsive:hover {
+    transform: scale(1.05);
+}
+
+
+/* ---- SEKCE CENÍKU ---- */
+.pricing-section {
+    padding: 80px 0;
+    text-align: center;
+}
+
+.pricing-grid {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    margin-top: 40px;
+}
+
+.pricing-card {
+    background-color: white;
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    flex: 1;
+    min-width: 300px;
+}
+
+.primary-card {
+    background-color: #004d40;
+    color: white;
+    transform: scale(1.05); /* Zvýraznění hlavní karty */
+}
+
+.primary-card h3 {
+    color: white;
+}
+
+.primary-card table th, .primary-card table td {
+    color: #e0f2f1;
+    border-bottom: 1px solid rgba(224, 242, 241, 0.3);
+}
+
+.pricing-card table {
+    width: 100%;
+    margin-top: 20px;
+    border-collapse: collapse;
+}
+
+.pricing-card table th, .pricing-card table td {
+    padding: 10px 0;
+    border-bottom: 1px solid #ccc;
+    text-align: left;
+}
+
+.pricing-card ul {
+    list-style: none;
+    padding: 0;
+    margin-bottom: 25px;
+}
+
+.pricing-card ul li {
+    padding: 8px 0;
+}
+
+.cta-button.small {
+    font-size: 1em;
+    padding: 8px 18px;
+    margin-top: 15px;
+}
+
+
+/* ---- SEKCE DĚTSKÉ TRÉNINKY (NOVÁ) ---- */
+.training-section {
+    padding: 80px 0;
+    background-color: #e0f2f1; /* Bílý nebo velmi světlý podklad */
+    text-align: center;
+}
+
+.training-description {
+    max-width: 800px;
+    margin: 0 auto 40px auto;
+    font-size: 1.1em;
+    color: #555;
+}
+
+.training-table-wrapper {
+    /* Obal pro vycentrování tabulky */
+    max-width: 900px;
+    margin: 0 auto 40px auto;
+    overflow-x: auto; /* Důležité: Povolí scroll na mobilu, pokud se tabulka nevejde */
+}
+
+.training-schedule {
+    width: 100%;
+    border-collapse: collapse;
+    box-shadow: 0 4px 10px rgba(0, 77, 64, 0.1); /* Jemný stín v barvě golfu */
+    border-radius: 8px;
+    overflow: hidden; /* Důležité pro vizuální efekty zaoblených rohů */
+    background-color: white;
+}
+
+.training-schedule thead th {
+    /* Společné záhlaví */
+    background-color: #004d40; /* Tmavá golfová zeleň */
+    color: white;
+    padding: 18px;
+    font-size: 1.4em;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.training-schedule tbody tr:first-child {
+    /* Řádek s hlavičkou sloupců (Den, Čas, Skupina...) */
+    background-color: #4caf50; /* Světlejší travní zeleň */
+    color: white;
+    font-weight: 700;
+}
+
+.training-schedule td {
+    padding: 15px;
+    border-bottom: 1px solid #e0f2f1; /* Velmi jemná linka mezi řádky */
+    text-align: left;
+}
+
+.training-schedule tbody tr:nth-child(even) {
+    /* Střídání barev řádků pro lepší čitelnost */
+    background-color: #f9f9f9; 
+}
+
+.training-schedule tbody tr:hover {
+    /* Zvýraznění řádku při najetí myší */
+    background-color: #e0f2f1; 
+}
+
+/* Úprava nadpisu sekce pro sladění s ostatními */
+.training-section h2 {
+    color: #004d40;
+}
+
+
+/* ---- RESPONZIVITA TABULKY ---- */
+@media (max-width: 768px) {
+    .training-schedule {
+        font-size: 0.9em;
+        /* Zmenší font na mobilu */
+    }
+}
+
+
+/* ---- SEKCE TRENÉŘI (NOVÁ) ---- */
+.trainers-section {
+    padding: 80px 0;
+    text-align: center;
+}
+
+.trainers-section h2 {
+    color: #004d40;
+}
+
+.trainers-grid {
+    display: grid;
+    /* 4 stejné sloupce, které se automaticky zúží, aby se vešly */
+    grid-template-columns: repeat(4, 1fr); 
+    gap: 30px;
+    margin-top: 40px;
+}
+
+.trainer-card {
+    background-color: white;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s;
+    height: 100%; /* Zajistí, že všechny boxy budou stejně vysoké */
+}
+
+.trainer-card:hover {
+    transform: translateY(-5px); /* Jemný efekt zvednutí */
+    box-shadow: 0 8px 15px rgba(0, 0, 0, 0.15);
+}
+
+.trainer-card h3 {
+    color: #4caf50; /* Travní zelená pro jméno */
+    font-size: 1.8em;
+    margin-bottom: 10px;
+    min-height: 50px; /* Zajistí prostor pro dvouřádková jména */
+}
+
+/* Styl pro fotografii trenéra */
+.trainer-photo {
+    width: 200px;
+    height: 200px;
+    margin: 0 auto 15px auto; /* Centrování obrázku a mezera */
+    border-radius: 25%; /* Kruhový ořez */
+    overflow: hidden;
+    border: 3px solid #004d40; /* Rámeček v barvě golfu */
+}
+
+.trainer-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* Důležité pro oříznutí a vyplnění kruhu */
+}
+
+.trainer-card .bio {
+    font-size: 0.95em;
+    color: #555;
+    margin-bottom: 15px;
+    min-height: 80px; /* Zajistí uniformní výšku pro medailonek */
+}
+
+.trainer-card .price {
+    font-weight: 700;
+    color: #004d40;
+    margin-bottom: 20px;
+}
+
+/* Úprava sekundárního tlačítka pro menší provedení */
+.trainer-card .secondary-button {
+    margin-top: 10px;
+    font-size: 0.9em;
+    padding: 8px 15px;
+}
+
+
+/* ---- RESPONZIVITA PRO TRENÉRY ---- */
+@media (max-width: 1024px) {
+    .trainers-grid {
+        /* Na tabletu 2 sloupce */
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 768px) {
+    .trainers-grid {
+        /* Na mobilu 1 sloupec */
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+    .trainer-photo {
+        width: 80px;
+        height: 80px;
+    }
+}
+
+/* ---- SEKCE FOTOGALERIE ---- */
+.gallery-section {
+    padding: 80px 0;
+}
+
+.photo-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); /* Responzivní grid */
+    gap: 15px;
+    margin-top: 30px;
+}
+
+.gallery-photo {
+    height: 250px;
+    background-color: #ccc; /* Placeholder */
+    background-size: cover;
+    background-position: center;
+    border-radius: 6px;
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s;
+}
+
+.gallery-photo:hover {
+    transform: scale(1.03);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+}
+
+
+/* ---- SEKCE PARTNEŘI ---- */
+.partners-section {
+    padding: 30px 0;
+    background-color: #e0f2f1;
+}
+
+.partner-logos {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 30px;
+    margin-top: 30px;
+}
+
+.partner-logos img {
+    max-height: 120px;
+    opacity: 0.6;
+    transition: opacity 0.3s;
+}
+
+.partner-logos img:hover {
+    opacity: 1;
+}
+
+/* ---- SEKCE MAPY ---- */
+.map-section {
+    padding: 80px 0;
+    background-color: #fcfcfc;
+}
+
+.map-grid {
+    display: flex;
+    gap: 30px;
+    margin-top: 40px;
+}
+
+.map-box {
+    flex: 1;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    background-color: white;
+}
+
+.map-box h3 {
+    padding: 15px;
+    margin: 0;
+    background-color: #004d40;
+    color: white;
+    font-size: 1.2em;
+}
+
+.map-box iframe {
+    width: 100%;
+    height: 350px;
+    border: 0;
+    display: block;
+}
+
+
+/* ---- SEKCE KONTAKT (NOVÉ STYLY) ---- */
+
+.contact-section {
+    padding: 100px 0px;
+    background-color: #004d40;
+    color: white;
+}
+
+.contact-grid.three-columns {
+    display: flex; /* KLÍČOVÉ: Zajistí zobrazení tří boxů vedle sebe */
+    gap: 30px; 
+    margin-top: 40px;
+}
+
+.contact-box {
+    background-color: rgba(255, 255, 255, 0.1); /* Lehce průhledné pozadí */
+    padding: 30px;
+    border-radius: 10px; /* Zaoblené rohy celého boxu */
+    flex: 1; /* Zajistí, že každý box má stejnou šířku */
+    text-align: center;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    transition: background-color 0.3s;
+}
+
+.contact-box:hover {
+    background-color: rgba(255, 255, 255, 0.2); /* Jemné zvýraznění při najetí */
+}
+
+.contact-box h3 {
+    color: #4caf50; /* Travní zelená */
+    font-size: 1.6em;
+    margin-bottom: 15px;
+}
+
+.contact-detail {
+    margin: 5px 0;
+}
+
+/* Styl pro tlačítka Call-to-Action uvnitř boxů */
+.box-cta-button {
+    background-color: #4caf50;
+    color: white;
+    padding: 10px 20px;
+    border-radius: 5px;
+    text-decoration: none;
+    font-size: 1em;
+    display: inline-block;
+    margin-top: 20px;
+    transition: background-color 0.3s;
+}
+
+.box-cta-button:hover {
+    background-color: #388e3c;
+}
+
+.box-cta-buttonkon {
+    background-color: #4caf50;
+    color: white;
+    padding: 10px 20px;
+    border-radius: 5px;
+    text-decoration: none;
+    font-size: 1em;
+    display: inline-block;
+    margin-top: 20px;
+    transition: background-color 0.3s;
+}
+
+.box-cta-buttonkon:hover {
+    background-color: #388e3c;
+}
+/* ---- STYLY PRO SOCIÁLNÍ TLAČÍTKA (OBDÉLNÍKOVÁ) ---- */
+.social-media-box {
+    /* Přidání vertikálního paddingu pro vycentrování obsahu */
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.social-links-new {
+    display: flex;
+    flex-direction: column;
+    gap: 30px; /* Mezera mezi obdélníkovými tlačítky */
+    margin-top: 30px;
+}
+
+.social-btn {
+    /* Obdélníkový vzhled s ikonou a textem */
+    background-color: #3b5998; /* Výchozí barva (Facebook) */
+    color: white;
+    padding: 12px 0; /* Vertikální padding */
+    border-radius: 8px; /* Zaoblené rohy */
+    text-decoration: none;
+    font-size: 1.1em;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: opacity 0.3s, transform 0.2s;
+}
+
+.social-btn i {
+    margin-right: 10px; /* Mezera mezi ikonou a textem */
+}
+
+.social-btn:hover {
+    opacity: 0.9;
+    transform: translateY(-2px);
+}
+
+.instagram-btn {
+    /* Barva Instagramu (typická pro web) */
+    background: linear-gradient(45deg, #405de6, #5851db, #833ab4, #c135a2, #e95950, #fccc63);
+}
+
+/* Zrušení původních stylů, které už nepotřebujeme */
+.contact-form, .contact-details, .contact-grid {
+    display: none; /* Skryje starý formulář a detaily, pokud zůstaly v HTML */
+}
+
+/* ---- RESPONZIVITA PRO KONTAKT ---- */
+@media (max-width: 768px) {
+    .contact-grid.three-columns {
+        flex-direction: column; /* Na mobilu se boxy seřadí pod sebe */
+        gap: 20px;
+    }
+}
+
+
+/* ---- PATIČKA ---- */
+.footer {
+    background-color: #333;
+    color: #bbb;
+    padding: 20px 0;
+    text-align: center;
+    font-size: 0.9em;
+}
+
+
+/* KLÍČOVÝ MOBILNÍ BLOK (max-width: 768px) */
+@media (max-width: 768px) {
+    h2 {
+        font-size: 2em;
+    }
+
+    /* --- KARUSEL FIX: PLYNULÁ ŠÍŘKA (100%) A CENTROVÁNÍ --- */
+    
+    /* Vynutíme, aby carousel-section zabíral celou šířku obrazovky */
+    .carousel-section {
+        padding: 0;
+        margin: 0; 
+        width: 100%; 
+    }
+    
+    .carousel-container {
+        padding: 0;
+        margin: 0 auto; 
+        max-width: 100%; 
+    }
+    
+    /* Necháme SLIDE zabírat plnou šířku */
+    .carousel-slide {
+        width: 100% !important; 
+        min-width: 100% !important;
+        height: 350px; 
+        
+        /* Centrování obsahu (caption) zůstane zachováno */
+        display: flex; 
+        align-items: center; 
+        justify-content: center;
+        text-align: center; 
+    }
+
+    /* Zmenšení a centrování bloku s textem (caption) */
+    .slide-caption {
+        max-width: 85%; 
+        padding: 20px 25px; 
+    }
+
+    .slide-caption h1 { font-size: 1.8em; }
+    .slide-caption p { font-size: 1em; }
+    
+    /* --- Další Opravy (Zbytek webu) --- */
+    
+    /* Hlavička (zmenšení fontů atd.) */
+    .logo-img { max-height: 25px; }
+    .logo-text { font-size: 1.2em;
+    color: #000000; }
+    .logo-placeholder { gap: 5px; }
+    
+   /* ---- OPRAVA NAVIGACE ---- */
+
+/* Skrytí elementů na mobilu */
+@media (max-width: 768px) {
+    .logo-text { display: none !important; }
+    .nav { display: none !important; } /* Zamezí zobrazení textů pod logem */
+    
+    .menu-toggle {
+        display: block !important;
+        font-size: 2.2rem;
+        background: none;
+        border: none;
+        color: #004d40;
+        cursor: pointer;
+    }
+
+    /* Úprava Overlay Menu pro mobil */
+    .more-menu-overlay {
+        position: fixed;
+        top: 0;
+        right: -100%; /* Defaultně schované */
+        width: 100%;
+        height: 100vh;
+        background: rgba(0, 77, 64, 0.98); /* Tmavě zelená s průhledností */
+        backdrop-filter: blur(10px);
+        z-index: 9999;
+        transition: right 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+    }
+
+    .more-menu-overlay.active {
+        right: 0; /* Vysunutí */
+    }
+
+    .mobile-menu-links {
+        display: flex;
+        flex-direction: column;
+        gap: 15px;
+        width: 80%;
+    }
+
+    .more-menu-overlay a {
+        color: white;
+        text-decoration: none;
+        font-size: 1.3rem;
+        font-weight: 600;
+        padding: 12px;
+        border-radius: 50px;
+        background: rgba(255,255,255,0.05);
+        border: 1px solid rgba(255,255,255,0.1);
+        transition: 0.3s;
+        text-align: center;
+    }
+
+    .highlight-mobile {
+        background: linear-gradient(135deg, #4caf50 0%, #004d40 100%) !important;
+        border: none !important;
+    }
+
+    .close-more-menu {
+        position: absolute;
+        top: 20px;
+        right: 25px;
+        color: white;
+        font-size: 3rem;
+        cursor: pointer;
+    }
+}
+    /* Vertikální layout pro ostatní sekce */
+    .resort-grid, .contact-grid.three-columns, .map-grid, .pricing-grid {
+        flex-direction: column;
+        gap: 20px;
+    }
+    .resort-grid.reversed { flex-direction: column; }
+    .image-wrapper { order: -1; }
+    .map-box iframe { height: 250px; }
+    .pricing-card { transform: scale(1); }
+    .partner-logos img { max-height: 40px; }
+    
+    /* Optimalizace odsazení (padding) pro odstranění horizontálního scrollu */
+    .container { padding: 0 10px; }
+    .contact-section { padding: 40px 10px; }
+    
+    .contact-section, .resort-section, .pricing-section, .gallery-section, .map-section {
+        padding-left: 0;
+        padding-right: 0;
+    }
+    .training-table-wrapper { padding: 0 10px; }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* ---- STYLY PRO PODSTRÁNKU GALERIE (Přidat do style.css) ---- */
+
+/* A. Hero Sekce (Velký Nadpis) */
+/* Update this section in style.css */
+.gallery-hero {
+    background-size: cover;
+    background-position: center;
+    height: 500px; /* Same height as homepage carousel */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    position: relative;
+    width: 100%;
+}
+
+.gallery-hero h1 {
+    font-size: 3em;
+    color: white;
+    margin-bottom: 10px;
+    text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+}
+
+.gallery-hero p {
+    font-size: 1.3em;
+    color: #f0f0f0;
+    margin-bottom: 0;
+    text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+}
+
+
+/* B. Sekce Kategorie (Grid pro rozcestník) */
+.gallery-categories-section {
+    padding: 60px 0;
+    text-align: center;
+    background-color: #fcfcfc;
+}
+
+.gallery-categories-section .section-title {
+    margin-bottom: 40px;
+    color: #004d40;
+}
+
+.categories-grid {
+    display: grid;
+    /* 4 stejné sloupce */
+    grid-template-columns: repeat(4, 1fr); 
+    gap: 20px; 
+}
+
+.category-card {
+    display: block;
+    height: 250px;
+    border-radius: 10px;
+    overflow: hidden;
+    background-size: cover;
+    background-position: center;
+    text-decoration: none;
+    position: relative;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+.category-card:hover .card-overlay {
+    background-color: rgba(0, 77, 64, 0.8); /* Ztmavnutí při najetí */
+}
+
+.card-overlay {
+    /* Overlay pro text */
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(0, 0, 0, 0.6); 
+    color: white;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end; /* Text je dole */
+    align-items: center;
+    padding: 15px;
+    transition: background-color 0.3s;
+}
+
+.card-overlay h3 {
+    color: white;
+    font-size: 1.4em;
+    margin-bottom: 5px;
+}
+
+.card-overlay p {
+    font-size: 0.9em;
+    color: #e0f2f1;
+    margin-bottom: 0;
+}
+
+/* ---- RESPONSIVITA PRO PODSTRÁNKU GALERIE ---- */
+@media (max-width: 1024px) {
+    .categories-grid {
+        grid-template-columns: repeat(2, 1fr); /* 2 sloupce na tabletu */
+    }
+}
+
+@media (max-width: 768px) {
+    .gallery-hero {
+        height: 350px;
+    }
+    .gallery-hero h1 {
+        font-size: 1.8em;
+    }
+    .gallery-hero p {
+        font-size: 1em;
+    }
+}
+
+
+/* Nová navigace pro admin */
+.admin-nav {
+    background: #00695c; /* Trochu jiný odstín zelené pro odlišení */
+    padding: 10px 0;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+.admin-nav .container {
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+    flex-wrap: wrap;
+}
+
+.admin-nav a {
+    color: white;
+    text-decoration: none;
+    font-size: 0.9em;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: color 0.3s;
+}
+
+.admin-nav a:hover {
+    color: #4caf50;
+}
+
+/* Odsazení pro kotvy, aby nadpisy nebyly schované pod lištou po prokliku */
+.admin-section {
+    scroll-margin-top: 120px; 
+}
+
+@media (max-width: 768px) {
+    .admin-nav .container { gap: 10px; font-size: 0.8em; }
+}
